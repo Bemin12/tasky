@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Log In</title>
+    <link rel="stylesheet" href="styles/signup.css" />
+  </head>
+  <body>
+    <div id="signup">Log In</div>
+    <form action="home.html" autocomplete="off" id="login-form">
+      <div id="formElements">
+        <label>
+          Username
+          <input
+            type="text"
+            name="name"
+            placeholder="Enter your username"
+            required
+            id="username"
+          />
+        </label>
+        <label>
+          Password
+          <input
+            type="password"
+            name="password"
+            placeholder="Enter your password"
+            required
+            id="password"
+          />
+        </label>
+
+        <p class="login-instructions">Wrong username or password</p>
+        <button id="signUp">Log In</button>
+      </div>
+    </form>
+
+    <script src="login.js"></script>
+  </body>
+</html>

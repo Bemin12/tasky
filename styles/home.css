@@ -1,0 +1,390 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  /* font-family: 'Poppins'; */
+  font-family: Arial, Helvetica, sans-serif;
+  color: #dcdcdd;
+}
+
+body {
+  /* padding: 20px 30px 30px 30px; */
+  padding: 50px 150px;
+  background-color: #dcdcdd;
+}
+
+header {
+  display: flex;
+  background-color: #4c5c68;
+  /* position: fixed;
+  top: 0;
+  left: 0;
+  right: 0; */
+  /* margin: 15px; */
+  border-radius: 20px;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+}
+
+#username {
+  font-size: 18px;
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+a:link {
+  text-decoration: none;
+  font-size: 18px;
+}
+
+a:visited {
+  color: black;
+}
+
+#logout-btn {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+  color: #dcdcdd;
+}
+
+#logout-btn::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 2px;
+  background-color: #dcdcdd;
+  transition: width 0.3s ease;
+}
+
+#logout-btn:hover::after {
+  width: 100%;
+}
+
+.statistics {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  column-gap: 20px;
+  justify-content: center;
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+
+.statistics-category {
+  width: 100%;
+  margin: auto;
+  background-color: #4c5c68;
+  padding: 20px;
+  padding-bottom: 70px;
+  font-size: 23px;
+  font-weight: bold;
+  border-radius: 20px;
+}
+
+.statistics-category p:nth-child(2) {
+  font-size: 40px;
+  margin-top: 8px;
+}
+
+.tasks-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background-color: #4c5c68;
+  width: 100%;
+  height: 70%;
+  border-radius: 20px;
+  /* position: absolute; */
+  padding: 0 20px 20px 20px;
+  overflow-y: auto;
+}
+
+h2 {
+  position: sticky;
+  top: 0;
+  background-color: inherit;
+  padding-top: 20px;
+  padding-bottom: 10px;
+  z-index: 10;
+}
+
+.categories {
+  display: flex;
+  gap: 10px;
+  /* margin-bottom: 10px; */
+  position: sticky;
+  top: 56px;
+  z-index: 9;
+  background-color: inherit;
+  padding-top: 20px;
+  padding-bottom: 15px;
+}
+
+.category {
+  background-color: white;
+  color: #4c5c68;
+  padding: 5px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.category:not(.selected):hover {
+  background-color: rgb(237, 235, 235);
+}
+
+.category:not(.selected):active {
+  background-color: rgb(207, 204, 204);
+}
+
+.selected {
+  background-color: #1985a1;
+  color: white;
+}
+
+.task-container {
+  position: relative;
+  margin-bottom: 32px;
+}
+
+.task,
+.add-task {
+  background-color: #dcdcdd;
+  padding: 18px;
+  border-radius: 20px;
+  font-size: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.add-task {
+  padding: 12px;
+}
+
+.add-task svg {
+  fill: #4c5c68;
+}
+
+/* .completed {
+  position: absolute;
+  color: #a5a5a5;
+} */
+
+.completed input[type='text'] {
+  /* content: '';
+  position: absolute;
+  left: 0;
+  top: 2px;
+  height: 2px;
+  width: 100%;
+  background-color: black; */
+
+  text-decoration: line-through;
+  /* color: #a5a5a5; */
+}
+
+.task-left-section {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 8px;
+}
+
+.task-left-section svg {
+  width: 15px;
+  fill: #46494c;
+}
+
+#add-btn {
+  border: none;
+  color: white;
+  background-color: #1985a1;
+  font-weight: bold;
+  padding: 10px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+#add-btn:hover {
+  background-color: #177a93;
+}
+
+#add-btn:active {
+  background-color: #14697f;
+}
+
+input[type='text'] {
+  border: none;
+  outline: none;
+  font-size: 16px;
+  /* display: block; */
+  width: 85%;
+  background-color: inherit;
+  color: #4c5c68;
+  /* flex: 1; */
+}
+
+input[type='checkbox'] {
+  appearance: none;
+  height: 15px;
+  width: 15px;
+  /* background-color: #4c5c68; */
+  border: 2px solid #4c5c68;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+input[type='checkbox']::after {
+  font-family: 'Font Awesome 5 Free';
+  font-weight: 900;
+  font-size: 10px;
+  color: white;
+  content: '\f00c';
+  display: none;
+}
+
+input[type='checkbox']:hover {
+  background-color: #4c5c68;
+}
+
+input[type='checkbox']:checked {
+  background-color: #4c5c68;
+}
+
+input[type='checkbox']:checked:after {
+  display: block;
+}
+
+.task-right-section {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.check-icon {
+  width: 20px;
+  height: min-content;
+  cursor: pointer;
+  fill: #a5a5a5;
+  transition: fill 0.3s;
+  display: none;
+}
+
+.check-icon:hover {
+  fill: #5bcd3e;
+}
+
+.delete-icon {
+  width: 13px;
+  cursor: pointer;
+  fill: #4c5c68;
+  transition: fill 0.3s;
+}
+
+.delete-icon:hover {
+  fill: #b04a4a;
+}
+
+.task-date {
+  position: absolute;
+  right: 5px;
+  bottom: -23px;
+  font-size: 13px;
+  /* background-color: black; */
+  background-color: #1985a1;
+  color: white;
+  padding: 5px 10px;
+  padding-top: 13px;
+  /* padding-top: 10px; */
+  border-radius: 0 0 17px 17px;
+  z-index: 0;
+}
+
+.activity {
+  background-color: #4c5c68;
+  width: 21%;
+  height: 70%;
+  border-radius: 20px;
+  position: absolute;
+  right: 30px;
+  padding: 20px;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 200;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  display: none;
+}
+
+.modal {
+  background-color: #1985a1;
+  border: 5px solid #dcdcdd;
+  padding: 50px 30px;
+  border-radius: 20px;
+  text-align: center;
+  width: 50%;
+}
+
+.modal p {
+  font-size: 25px;
+  font-weight: bold;
+  color: #dcdcdd;
+}
+
+.modal button {
+  border: none;
+  padding: 10px 15px;
+  /* width: 100%; */
+  cursor: pointer;
+  border-radius: 20px;
+  margin-top: 30px;
+  margin-right: 5px;
+  font-size: 20px;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+#confirmYes {
+  background-color: #b04a4a;
+  color: #dcdcdd;
+}
+#confirmYes:hover {
+  background-color: #974040;
+}
+
+#confirmNo {
+  background-color: #46494c;
+  color: #dcdcdd;
+}
+
+#confirmNo:hover {
+  background-color: #585c60;
+}

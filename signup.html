@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="styles/signup.css" />
+  </head>
+  <body>
+    <div id="signup">Sign Up</div>
+    <form action="home.html" autocomplete="off" id="signup-form">
+      <div id="avatarContainer">
+        <img src="assets/user.png" alt="avatar" id="avatar" />
+        <div class="overlay">Change Avatar</div>
+      </div>
+      <input type="file" name="avatar" accept="image/*" id="fileInput" />
+
+      <div id="formElements">
+        <div class="username-with-instructions">
+          <label>
+            Username
+            <input
+              type="text"
+              name="name"
+              placeholder="Enter your username"
+              id="username"
+            />
+          </label>
+          <p class="instructions">
+            Username must contain only letters and underscores
+          </p>
+        </div>
+
+        <div class="username-with-instructions">
+          <label>
+            Password
+            <input
+              type="password"
+              name="password"
+              placeholder="Enter your password"
+              id="password"
+            />
+          </label>
+          <p class="instructions">A strong password must be provided</p>
+        </div>
+
+        <button id="signUp">Sign Up</button>
+      </div>
+    </form>
+
+    <script src="signup.js"></script>
+  </body>
+</html>
